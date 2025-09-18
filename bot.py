@@ -1,4 +1,5 @@
 import discord
+import random
 from discord.ext import commands
 
 intents = discord.Intents.default()
@@ -29,4 +30,17 @@ async def saludar(ctx):
 @bot.command()
 async def suma(ctx,numero1:int,numero2:int):
     await ctx.send(f"La suma es: {numero1 + numero2}")
-bot.run("jsdjsdj")
+
+@bot.command()
+async def roll(ctx, dice: str):
+    """Rolls a dice in NdN format."""
+    try:
+        rolls, limit = map(int, dice.split('d'))
+    except Exception:
+        await ctx.send('Format has to be in NdN!')
+        return
+
+    result = ', '.join(str(random.randint(1, limit)) for r in range(rolls))
+    await ctx.send(result)
+
+bot.run("")
